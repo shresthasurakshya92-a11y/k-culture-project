@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Global Influence of K-Culture | Data Story</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--ink:#20202a;--muted:#686879;--paper:#f7f3ed;--card:#fffdfa;--red:#a52b43;--pink:#e8b7bd;--line:#e8ded7;--gold:#c99a56}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(125deg,#251e29,#572334 65%,#8e3545);color:#fff;padding:70px 7vw 64px}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:12px;color:#f0c9c7;font-weight:bold}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.03;max-width:850px;margin:18px 0}
+header p{max-width:680px;color:#f3e5e4;font-size:18px}
+.wrap{max-width:1120px;margin:auto;padding:36px 22px 80px}
+.section-title{font-size:28px;margin:42px 0 8px} .sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat,.panel,.question{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 7px 25px rgba(45,25,25,.04)}
+.stat b{font-size:34px;color:var(--red);display:block} .stat span{color:var(--muted);font-size:13px}
+.question-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.question h3{margin:0 0 5px;font-size:18px} .question .prompt{color:var(--muted);font-size:14px;min-height:44px}
+.chartbox{height:245px;margin:12px 0} .insight{background:#f8eceb;border-left:4px solid var(--red);padding:12px 14px;border-radius:8px;font-size:14px}
+.external{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center}
+.big-number{font-size:64px;font-weight:800;color:var(--red);line-height:1}
+.barbg{height:14px;background:#eee3df;border-radius:20px;overflow:hidden;margin:12px 0}
+.barfill{height:100%;width:69.7%;background:var(--red);border-radius:20px}
+.note{font-size:12px;color:var(--muted)}
+.conclusion{background:#2a2029;color:#fff;border-radius:20px;padding:30px;margin-top:28px}
+.conclusion p{color:#eadcde;max-width:850px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:12px}
+a{color:var(--red);overflow-wrap:anywhere}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.question-grid,.external{grid-template-columns:1fr}header{padding:48px 24px}.wrap{padding:24px 16px 60px}}
+</style></head>
+<body>
+<header>
+<div class="eyebrow">AI Data Visualization · Storytelling Project</div>
+<h1>The Global Influence<br>of K-Culture</h1>
+<p>How Korean music, dramas, food and digital platforms shape international students’ interest and perceptions of Korea.</p>
+<p class="note" style="color:#f0c9c7">A data story using a simulated student survey and published international Hallyu statistics.</p>
+</header>
+<main class="wrap">
+<h2 class="section-title">01 · The research at a glance</h2>
+<p class="sub">A small illustrative survey explores awareness, preferences, discovery channels, perception and future interest.</p>
+<div class="grid">
+<div class="stat"><b>30</b><span>SIMULATED RESPONDENTS</span></div>
+<div class="stat"><b>5</b><span>SURVEY QUESTIONS</span></div>
+<div class="stat"><b>5</b><span>DATA STORIES</span></div>
+</div>
+<div class="panel" style="margin-top:16px">
+<b>Survey overview</b><br>
+Target group: Hypothetical international university students<br>
+Survey period: Simulated dataset; no real survey period<br>
+Method: Fictional response counts created for data-visualization practice<br>
+Sample size: 30 simulated respondents
+</div>
+
+<h2 class="section-title">02 · What does the sample tell us?</h2>
+<p class="sub">Each question is presented with a chart and a short insight. All counts below are simulated.</p>
+<div class="question-grid">
+<div class="question"><h3>Question 1 · Awareness</h3><div class="prompt">How familiar are you with Korean culture?</div><div class="chartbox"><canvas id="c1"></canvas></div><div class="insight"><b>Insight:</b> 25 of 30 respondents (83.3%) are at least somewhat familiar with Korean culture. Awareness is high in this illustrative sample.</div></div>
+<div class="question"><h3>Question 2 · Favorite content</h3><div class="prompt">Which type of Korean content do you like most?</div><div class="chartbox"><canvas id="c2"></canvas></div><div class="insight"><b>Insight:</b> K-pop leads (36.7%), followed by dramas and films (30.0%). Music and screen content together make up two-thirds of preferences.</div></div>
+<div class="question"><h3>Question 3 · Discovery</h3><div class="prompt">Where do you usually discover Korean culture?</div><div class="chartbox"><canvas id="c3"></canvas></div><div class="insight"><b>Insight:</b> YouTube and social media account for 50.0% of responses, making digital platforms the leading discovery channel.</div></div>
+<div class="question"><h3>Question 4 · Perception</h3><div class="prompt">Has Korean culture changed your image of Korea?</div><div class="chartbox"><canvas id="c4"></canvas></div><div class="insight"><b>Insight:</b> 60.0% report a more positive image. However, 16.7% report a more negative image, so the effect is not the same for everyone.</div></div>
+<div class="question"><h3>Question 5 · Future interest</h3><div class="prompt">Would you like to experience more Korean culture in the future?</div><div class="chartbox"><canvas id="c5"></canvas></div><div class="insight"><b>Insight:</b> 28 of 30 respondents (93.3%) are interested or very interested in experiencing more Korean culture.</div></div>
+<div class="question" style="display:flex;flex-direction:column;justify-content:center">
+<h3>The story in one view</h3>
+<p>In this simulated sample, awareness is already widespread. K-pop and screen content attract attention, social media helps people discover Korean culture, and most respondents show positive perceptions and future interest.</p>
+<div class="insight"><b>Key message:</b> Digital discovery and popular content may help sustain interest in K-Culture.</div>
+</div></div>
+
+<h2 class="section-title">03 · The global picture</h2>
+<p class="sub">Compare the illustrative student sample with a published international survey. These are different samples and should not be treated as a direct like-for-like comparison.</p>
+<div class="panel external">
+<div><div class="big-number">69.7%</div><b>favorability toward Korean cultural content</b><p class="note">2026 Overseas Hallyu Survey, based on 2025 data</p><div class="barbg"><div class="barfill"></div></div></div>
+<div>
+<b>Official international survey</b>
+<p>The Ministry of Culture, Sports and Tourism and the Korea Foundation for International Cultural Exchange (KOFICE) reported that 69.7% of 27,400 respondents across 30 overseas regions expressed favorability toward Korean cultural content.</p>
+<p class="note">Survey period: November 13 – December 12, 2025 · Online survey · Ages 15–59 with experience of Korean cultural content.</p>
+<a href="https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=622" target="_blank" rel="noopener">Source: Ministry of Culture, Sports and Tourism — 2026 Overseas Hallyu Survey</a>
+</div></div>
+
+<h2 class="section-title">04 · Conclusion</h2>
+<div class="conclusion">
+<h2 style="margin-top:0">From awareness to continued interest</h2>
+<p>This illustrative data story suggests a possible path: international students become familiar with Korean culture, discover it through online platforms, develop preferences for music and screen content, and may become more interested in experiencing Korea.</p>
+<p>The official overseas survey also reports broad favorability toward Korean cultural content. Together, these sources show why K-Culture is worth studying. However, the student results here are simulated and cannot represent real international students.</p>
+</div>
+<footer>
+<b>Data transparency & limitations</b><br>
+All 30 student responses and all five student-survey charts are simulated for a classroom demonstration. They are not actual collected survey results. The external 69.7% figure is from the official 2026 Overseas Hallyu Survey (based on 2025 data). The student sample and global survey differ in population, method and sample size; their percentages are not directly comparable.<br><br>
+External source: Ministry of Culture, Sports and Tourism (Republic of Korea), “K-Culture Expands Beyond Food and Beauty into Characters, Performances, and Other Convergence Content,” March 30, 2026. <a href="https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=622" target="_blank" rel="noopener">Open official report</a>.
+</footer>
+</main>
+<script>
+const L={"familiarity": ["Very familiar", "Somewhat familiar", "Heard of it"], "favorite": ["K-pop", "K-dramas & films", "Korean food", "Beauty & fashion"], "discovery": ["YouTube & social media", "TV & films", "OTT platforms", "Friends"], "perception": ["More positive", "No change", "More negative"], "future": ["Very interested", "Interested", "Not sure"]};
+const V={"familiarity": [12, 13, 5], "favorite": [11, 9, 6, 4], "discovery": [15, 7, 5, 3], "perception": [18, 7, 5], "future": [20, 8, 2]};
+const palette=['#a52b43','#d58c91','#c99a56','#6c8294','#8d7895'];
+function make(id,key,type='bar') {
+ new Chart(document.getElementById(id),{type,data:{labels:L[key],datasets:[{data:V[key],backgroundColor:palette,borderRadius:7,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:type==='doughnut',position:'bottom'}},scales:type==='doughnut'?{}:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:'#eee7e2'}},x:{grid:{display:false}}}}});
+}
+make('c1','familiarity'); make('c2','favorite','doughnut'); make('c3','discovery'); make('c4','perception','doughnut'); make('c5','future');
+</script></body></html>
